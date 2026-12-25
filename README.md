@@ -105,3 +105,89 @@ The project is planned in five phases: planning and requirements, design, implem
 | Person | Role |
 |--------|------|
 | Abdullahi Abdullahi | Project manager, analyst, designer, developer, tester and writer (solo project) |
+
+
+---
+
+## Lab 3, Part 1: Use Case Diagram (Online Bookstore)
+
+![Lab 3 Part 1 use case diagram for the online bookstore](lab3-bookstore-usecase.png)
+
+### Actors
+
+| Actor | Type | Description |
+|-------|------|-------------|
+| Customer | Person | Anyone who visits the bookstore to search for books and look at them. |
+| Registered Customer | Person | A customer with an account. Can do everything a Customer can, and can also log in, use the cart and place orders. |
+| Administrator | Person | Bookstore employee who manages the inventory and the orders. |
+| Payment Gateway | External system | Outside service that processes the payments. |
+| Email System | External system | Outside service that delivers confirmations and notifications to customers. |
+
+### Use cases
+
+| Use case | Actor | Purpose |
+|----------|-------|---------|
+| Search Books | Customer | Find books in the store. |
+| Search by Title / Author / Genre | Customer | Three specific ways to search for books. |
+| View Book Details | Customer | See the price, description and reviews of a book. |
+| Log In | Registered Customer | Sign in to the customer's account. |
+| Add to Cart | Registered Customer | Put a book in the shopping cart to buy it later. |
+| Place Order | Registered Customer | Check out and buy the books in the cart. |
+| Provide Shipping and Payment Information | Registered Customer (through Place Order) | Enter the delivery address and payment details during checkout. |
+| Process Payment | Payment Gateway | Charge the customer through the external gateway. |
+| Send Order Confirmation | Email System | Email the customer after the payment succeeds. |
+| View Order Status | Administrator | See the current status of customer orders. |
+| Update Order Status | Administrator | Change an order's status, for example to shipped or delivered. |
+| Send Order Status Notification | Email System | Tell the customer that the order status has changed. |
+| Manage Inventory | Administrator | Keep the list of books in the store up to date. |
+| Add New Book | Administrator | Add a new book to the inventory. |
+| Update Book Details | Administrator | Change a book's price or stock quantity. |
+| Remove Book | Administrator | Delete a book that is out of print. |
+
+### Relationships
+
+- **Include:** Place Order always includes Provide Shipping and Payment Information and Process Payment. Update Order Status always includes Send Order Status Notification.
+- **Extend:** Log In extends Place Order only if the customer is not logged in yet. Send Order Confirmation extends Process Payment only if the payment succeeds.
+- **Generalization:** Registered Customer is a type of Customer. Search by Title, Author and Genre are types of Search Books. Add New Book, Update Book Details and Remove Book are types of Manage Inventory.
+
+---
+
+## Lab 3, Part 2: Use Case Diagram (Library Reservation System)
+
+![Lab 3 Part 2 use case diagram for the library reservation system](lab3-project-usecase.png)
+
+### Actors
+
+| Actor | Description | Main goals |
+|-------|-------------|------------|
+| User | Anyone with an account. A general actor for what students and staff have in common. | Log in safely |
+| Student | A CIU student who needs a study room. A type of User. | Find a free room, reserve it, cancel if plans change |
+| Library Staff | An authorised library employee. A type of User. | Know who has reserved which room each day |
+
+There are no external system actors. The database is part of the system, and the project does not use a payment gateway or an outside API.
+
+### Use cases
+
+| Use case | Actor | Description |
+|----------|-------|-------------|
+| Create Account | Student | A student registers so that bookings can be linked to them. |
+| Log In | User (Student, Library Staff) | The user signs in. This is needed before every other use case except Create Account. |
+| View Available Rooms and Time Slots | Student | Shows which study rooms are free and at what times. |
+| Reserve Study Room | Student | The student books a free room for a chosen time slot. |
+| Check for Double Booking | Student (through Reserve Study Room) | The system checks that the slot is still free before saving. If it is taken, the booking is refused. |
+| View My Bookings | Student | Shows the student their own bookings only. |
+| Cancel Booking | Student | The student cancels one of their own bookings, and the slot becomes free again. |
+| View Daily Reservation List | Library Staff | Shows staff all the reservations for the day. |
+| View Student Booking Details | Library Staff | Staff open one reservation to see which student made it. |
+| Check Staff Authorisation | Library Staff (through the two staff use cases) | The system confirms that the user is authorised staff before showing student data. This keeps the data private. |
+
+### Relationships
+
+- **Include:** Reserve Study Room always includes Check for Double Booking. Both staff use cases always include Check Staff Authorisation.
+- **Extend:** Cancel Booking extends View My Bookings when the student chooses to cancel. View Student Booking Details extends View Daily Reservation List when staff open a booking.
+- **Generalization:** Student and Library Staff are both types of User.
+
+### Review
+
+- Every actor has at least one use case.
+- The diagram covers the main features in the project description and the Lab 2 plan: login and accounts (P8), availability (P9), booking with the double-booking check (P10), cancellation (P11), and the staff daily list with privacy controls (P12).
